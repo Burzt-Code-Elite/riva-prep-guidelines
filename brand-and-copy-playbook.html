@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<title>Riva Prep — Brand & Copy Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ---------- Design tokens (mirrored from docs/DESIGN.md) ---------- */
+  :root {
+    --bg: #000000;
+    --bg-app: #ffffff;
+    --surface: #ffffff;
+    --surface-muted: #f9fafb;
+    --surface-inverse: #0a0a0a;
+    --on-bg: #ffffff;
+    --on-surface: #111827;
+    --on-surface-muted: #6b7280;
+    --on-surface-subtle: #9ca3af;
+    --outline: #e5e7eb;
+    --outline-strong: #d1d5db;
+    --outline-on-bg: rgba(255,255,255,0.1);
+    --primary: #22c55e;
+    --primary-hover: #16a34a;
+    --primary-press: #15803d;
+    --primary-soft: #dcfce7;
+    --on-primary: #0a0a0a;
+    --accent: #eab308;
+    --accent-press: #ca8a04;
+    --on-accent: #0a0a0a;
+    --error: #dc2626;
+    --warning: #f59e0b;
+    --success: #16a34a;
+    --info: #2563eb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-snap-type: y mandatory; }
+  body {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--on-surface);
+    background: var(--bg-app);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  .slide {
+    min-height: 100vh;
+    width: 100%;
+    padding: 64px 48px;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow-y: auto;
+  }
+  @media (max-width: 720px) {
+    .slide { padding: 48px 24px; }
+  }
+  .slide-inner { max-width: 1152px; margin: 0 auto; width: 100%; }
+  .slide.dark { background: var(--bg); color: var(--on-bg); }
+  .slide.dark .muted { color: var(--on-surface-subtle); }
+  .slide.muted-bg { background: var(--surface-muted); }
+  .muted { color: var(--on-surface-muted); }
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--primary);
+    margin-bottom: 16px;
+  }
+  .slide.dark .eyebrow { color: var(--primary); }
+  h1 {
+    font-size: clamp(36px, 7vw, 64px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
+  }
+  h2 {
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    margin-bottom: 24px;
+  }
+  h3 {
+    font-size: clamp(20px, 3vw, 24px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    margin-bottom: 16px;
+  }
+  h4 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  p.lead { font-size: 18px; max-width: 760px; }
+  p { margin-bottom: 12px; }
+  ul.clean { list-style: none; }
+  ul.clean li { padding: 8px 0; border-bottom: 1px solid var(--outline); display: flex; gap: 12px; align-items: flex-start; }
+  .slide.dark ul.clean li { border-color: var(--outline-on-bg); }
+  ul.clean li:last-child { border-bottom: none; }
+  .check { color: var(--primary); flex-shrink: 0; font-weight: 700; }
+  .cross  { color: var(--error); flex-shrink: 0; font-weight: 700; }
+  code, kbd, .mono {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.92em;
+  }
+  .chip {
+    display: inline-block;
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    background: var(--surface-muted);
+    color: var(--on-surface);
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--outline);
+    letter-spacing: 0.04em;
+    margin: 2px;
+  }
+  .slide.dark .chip { background: rgba(255,255,255,0.05); color: var(--on-bg); border-color: var(--outline-on-bg); }
+
+  /* ---------- Slide 1: Logo / Cover ---------- */
+  .logo-wordmark {
+    font-size: clamp(64px, 14vw, 144px);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    margin-bottom: 32px;
+  }
+  .logo-wordmark .accent { color: var(--primary); }
+  .logo-dot {
+    display: inline-block;
+    width: 0.18em;
+    height: 0.18em;
+    background: var(--primary);
+    border-radius: 50%;
+    margin-left: 0.08em;
+    vertical-align: 0.04em;
+  }
+  .cover-tag {
+    font-size: clamp(18px, 2.5vw, 24px);
+    max-width: 600px;
+    color: var(--on-surface-subtle);
+    margin-bottom: 40px;
+  }
+  .cover-meta {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--on-surface-subtle);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+  }
+  .cover-meta span::before { content: "•"; margin-right: 12px; color: var(--primary); }
+  .cover-meta span:first-child::before { content: ""; margin: 0; }
+
+  /* ---------- Slide nav ---------- */
+  .toc {
+    position: fixed;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .toc a {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.2);
+    transition: all 0.2s;
+    text-decoration: none;
+    display: block;
+  }
+  .toc a.active { background: var(--primary); transform: scale(1.4); }
+  .toc a:hover { background: var(--primary-hover); }
+  @media (max-width: 720px) { .toc { display: none; } }
+
+  /* ---------- Color swatches ---------- */
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .swatch {
+    border: 1px solid var(--outline);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .swatch-chip { height: 80px; }
+  .swatch-meta { padding: 10px 12px; background: var(--surface); }
+  .swatch-meta .name { font-size: 13px; font-weight: 600; }
+  .swatch-meta .hex { font-family: ui-monospace, monospace; font-size: 11px; color: var(--on-surface-muted); }
+  .swatch-meta .role { font-size: 11px; color: var(--on-surface-muted); margin-top: 2px; }
+
+  /* ---------- Typography demo ---------- */
+  .type-row {
+    display: grid;
+    grid-template-columns: 140px 1fr 200px;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--outline);
+    align-items: baseline;
+  }
+  .type-row .label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--on-surface-muted); font-weight: 600; }
+  .type-row .spec { font-family: ui-monospace, monospace; font-size: 11px; color: var(--on-surface-muted); text-align: right; }
+  @media (max-width: 720px) {
+    .type-row { grid-template-columns: 1fr; gap: 4px; }
+    .type-row .spec { text-align: left; }
+  }
+  .demo-display { font-size: 48px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.05; }
+  .demo-headline-lg { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+  .demo-headline-md { font-size: 24px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; }
+  .demo-body-lg { font-size: 18px; font-weight: 400; line-height: 1.6; }
+  .demo-body-md { font-size: 16px; font-weight: 400; line-height: 1.6; }
+  .demo-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* ---------- Spacing demo ---------- */
+  .space-bar {
+    background: var(--primary-soft);
+    border-left: 3px solid var(--primary);
+    height: 32px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    font-family: ui-monospace, monospace;
+    font-size: 12px;
+    color: var(--primary-press);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  /* ---------- Components ---------- */
+  .comp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 24px; }
+  .comp-card {
+    border: 1px solid var(--outline);
+    border-radius: 12px;
+    padding: 24px;
+    background: var(--surface);
+  }
+  .comp-card .demo-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 120px;
+    background: var(--surface-muted);
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--on-primary);
+    border: none;
+    font-family: inherit;
+    font-weight: 600;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--on-surface);
+    border: 1px solid var(--outline-strong);
+    font-family: inherit;
+    font-weight: 600;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .btn-urgency {
+    background: var(--accent);
+    color: var(--on-accent);
+    border: none;
+    font-family: inherit;
+    font-weight: 600;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .recorder-btn {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 4px var(--primary-soft);
+  }
+  .recorder-btn::after {
+    content: "";
+    width: 24px;
+    height: 24px;
+    background: white;
+    border-radius: 50%;
+  }
+  .comp-spec { font-size: 13px; color: var(--on-surface-muted); }
+  .comp-spec strong { color: var(--on-surface); }
+
+  /* ---------- Persona card ---------- */
+  .persona-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 32px;
+    margin-top: 24px;
+  }
+  @media (max-width: 720px) { .persona-grid { grid-template-columns: 1fr; } }
+  .persona-card {
+    background: var(--surface-muted);
+    border: 1px solid var(--outline);
+    border-radius: 16px;
+    padding: 32px;
+  }
+  .persona-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--on-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 16px;
+  }
+  .persona-card .name { font-size: 24px; font-weight: 700; margin-bottom: 4px; }
+  .persona-card .role { font-size: 14px; color: var(--on-surface-muted); margin-bottom: 16px; }
+  .persona-table { width: 100%; border-collapse: collapse; }
+  .persona-table th, .persona-table td {
+    text-align: left;
+    padding: 10px 0;
+    font-size: 14px;
+    border-bottom: 1px solid var(--outline);
+    vertical-align: top;
+  }
+  .persona-table th { width: 130px; color: var(--on-surface-muted); font-weight: 600; }
+
+  /* ---------- JTBD / stories ---------- */
+  .jtbd-list { display: grid; gap: 16px; margin-top: 24px; }
+  .jtbd-item {
+    background: var(--surface);
+    border: 1px solid var(--outline);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    padding: 20px 24px;
+    font-size: 16px;
+  }
+  .jtbd-item .when { color: var(--primary-press); font-weight: 600; }
+  .jtbd-item .iwant { color: var(--on-surface); }
+  .jtbd-item .so { color: var(--on-surface-muted); font-style: italic; }
+  .story-item {
+    background: var(--surface);
+    border: 1px solid var(--outline);
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 15px;
+  }
+  .story-item .role-tag {
+    display: inline-block;
+    background: var(--primary-soft);
+    color: var(--primary-press);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-right: 8px;
+  }
+
+  /* ---------- USP ---------- */
+  .usp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 24px; }
+  .usp-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--outline-on-bg);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .usp-card .num {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    letter-spacing: 0.08em;
+  }
+  .usp-card .text { font-size: 17px; font-weight: 600; line-height: 1.35; }
+  .anti {
+    margin-top: 32px;
+    padding: 24px;
+    border: 1px dashed var(--outline-on-bg);
+    border-radius: 12px;
+  }
+  .anti h4 { color: var(--on-surface-subtle); text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; }
+  .anti ul { list-style: none; margin-top: 12px; }
+  .anti ul li { padding: 6px 0; color: var(--on-surface-subtle); font-size: 15px; }
+  .anti ul li::before { content: "✗ "; color: var(--error); font-weight: 700; }
+
+  /* ---------- Voice & tone table ---------- */
+  .tone-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin-top: 24px;
+    border: 1px solid var(--outline);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .tone-grid > div { padding: 14px 20px; border-bottom: 1px solid var(--outline); font-size: 15px; }
+  .tone-grid > div:nth-child(odd) { background: #fef2f2; color: #991b1b; }
+  .tone-grid > div:nth-child(even) { background: var(--primary-soft); color: var(--primary-press); }
+  .tone-grid > div:nth-last-child(-n+2) { border-bottom: none; }
+  .tone-header { font-weight: 700; font-size: 13px !important; text-transform: uppercase; letter-spacing: 0.06em; padding-top: 12px !important; padding-bottom: 12px !important; }
+
+  /* ---------- Banned words ---------- */
+  .banned-row { margin-top: 24px; padding: 20px; background: #fef2f2; border-radius: 12px; border-left: 4px solid var(--error); }
+  .banned-row strong { color: #991b1b; display: block; margin-bottom: 8px; }
+  .banned-row .words { display: flex; flex-wrap: wrap; gap: 8px; }
+  .banned-row .words span {
+    background: white;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-family: ui-monospace, monospace;
+    text-decoration: line-through;
+  }
+
+  /* ---------- Prompt block ---------- */
+  .prompt-block {
+    background: var(--surface-inverse);
+    color: var(--on-bg);
+    padding: 28px;
+    border-radius: 16px;
+    margin-top: 24px;
+    font-family: ui-monospace, monospace;
+    font-size: 14px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-x: auto;
+  }
+  .prompt-block .var { color: var(--primary); }
+  .prompt-block .comment { color: var(--on-surface-subtle); font-style: italic; }
+  .copy-btn {
+    background: var(--primary);
+    color: var(--on-primary);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 12px;
+  }
+  .checklist {
+    background: var(--surface-muted);
+    border: 1px solid var(--outline);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-top: 24px;
+  }
+  .checklist h4 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--on-surface-muted); }
+  .checklist ul { list-style: none; margin-top: 12px; }
+  .checklist li { padding: 6px 0; font-size: 15px; display: flex; gap: 12px; align-items: flex-start; }
+  .checklist li::before {
+    content: "☐";
+    color: var(--on-surface-muted);
+    flex-shrink: 0;
+    font-size: 18px;
+    line-height: 1.2;
+  }
+
+  /* ---------- Slide footer ---------- */
+  .footer {
+    position: absolute;
+    bottom: 24px;
+    left: 48px;
+    right: 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--on-surface-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+  }
+  .slide.dark .footer { color: var(--on-surface-subtle); }
+  @media (max-width: 720px) { .footer { left: 24px; right: 24px; bottom: 16px; font-size: 10px; } }
+  .footer .right { font-family: ui-monospace, monospace; }
+</style>
+</head>
+<body>
+
+<!-- Slide navigation -->
+<nav class="toc" id="toc"></nav>
+
+<!-- ============================================================ -->
+<!-- 01 — Cover / Logo                                            -->
+<!-- ============================================================ -->
+<section class="slide dark" id="s01">
+  <div class="slide-inner">
+    <p class="eyebrow">Brand &amp; Copy Playbook · v1 · 2026-05</p>
+    <div class="logo-wordmark">Riva Prep<span class="logo-dot"></span></div>
+    <p class="cover-tag">The AI interviewer for the rounds LeetCode can't help with. A single deck for everyone shipping pixels or copy for Riva.</p>
+    <div class="cover-meta">
+      <span>Design tokens</span>
+      <span>ICP + persona</span>
+      <span>Voice &amp; tone</span>
+      <span>Copywriting prompt</span>
+    </div>
+  </div>
+  <div class="footer"><span>Riva Prep — Brand &amp; Copy Playbook</span><span class="right">01 / 11</span></div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 02 — Who we serve (Persona)                                  -->
+<!-- ============================================================ -->
+<section class="slide muted-bg" id="s02">
+  <div class="slide-inner">
+    <p class="eyebrow">Who we serve</p>
+    <h2>Aarav — final-year, Tier 2 CS, 4 months to placement season.</h2>
+    <p class="lead muted">Every screen and every line of copy is for him. If a decision doesn't make Aarav's life easier, it's the wrong decision.</p>
+
+    <div class="persona-grid">
+      <div class="persona-card">
+        <div class="persona-avatar">A</div>
+        <div class="name">Aarav Sharma</div>
+        <div class="role">21 · Final-year B.Tech CS · Tier 2 college</div>
+        <table class="persona-table">
+          <tr><th>College</th><td>NIT (non-top) / VIT / Thapar / top-50 private</td></tr>
+          <tr><th>Target role</th><td>Data Analyst (primary), Data Scientist, SDE non-coding</td></tr>
+          <tr><th>Target cos</th><td>TCS Digital, Infosys DSE, Flipkart, Razorpay, Deloitte, EXL, ZS</td></tr>
+          <tr><th>Budget</th><td>₹500–2,000 one-time, or ₹200–500/month</td></tr>
+          <tr><th>Device</th><td>80% mobile, 20% laptop</td></tr>
+          <tr><th>Lives on</th><td>Instagram reels, college WhatsApp, Krish Naik YouTube, r/developersIndia</td></tr>
+        </table>
+      </div>
+
+      <div>
+        <h3>His real pain (in his words)</h3>
+        <p class="lead">"I can grind LeetCode. I freeze in the technical conversation. ChatGPT doesn't tell me if I'm right. I have no one to practise the actual interview with — and I've got 4 months."</p>
+        <h3 style="margin-top:32px">What's NOT him</h3>
+        <ul class="clean muted">
+          <li><span class="cross">✗</span><span>MBA / BCom / non-CS students</span></li>
+          <li><span class="cross">✗</span><span>US / Europe job seekers</span></li>
+          <li><span class="cross">✗</span><span>Tier 1 IIT students (Phase 2 ICP)</span></li>
+          <li><span class="cross">✗</span><span>Working professionals (Phase 3 ICP)</span></li>
+          <li><span class="cross">✗</span><span>Anyone wanting a "stealth copilot" during a real interview</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Persona</span><span class="right">02 / 11</span></div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 03 — Jobs To Be Done                                         -->
+<!-- ============================================================ -->
+<section class="slide" id="s03">
+  <div class="slide-inner">
+    <p class="eyebrow">Jobs To Be Done</p>
+    <h2>Four jobs Aarav hires Riva to do.</h2>
+    <p class="lead muted">Phrased as Christensen-style JTBDs: <em>when…, I want to…, so I can…</em>. Every feature must map to one of these. If it doesn't, cut it.</p>
+
+    <div class="jtbd-list">
+      <div class="jtbd-item">
+        <span class="when">When</span> I'm prepping for placement season,
+        <span class="iwant">I want to practise the conversation parts of the interview</span>,
+        <span class="so">so I stop freezing in technical rounds.</span>
+      </div>
+      <div class="jtbd-item">
+        <span class="when">When</span> I get shortlisted for a specific company,
+        <span class="iwant">I want to know exactly what they ask in that role + round</span>,
+        <span class="so">so I don't waste days prepping irrelevant topics.</span>
+      </div>
+      <div class="jtbd-item">
+        <span class="when">When</span> I finish a mock,
+        <span class="iwant">I want a brutal but specific scorecard with rubric scores</span>,
+        <span class="so">so I know exactly what to fix in the next 24 hours.</span>
+      </div>
+      <div class="jtbd-item">
+        <span class="when">When</span> I'm low on prep time before a placement week,
+        <span class="iwant">I want to see my readiness per role × company</span>,
+        <span class="so">so I can prioritise the company most likely to call me.</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Jobs To Be Done</span><span class="right">03 / 11</span></div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 04 — User Stories (minimal)                                  -->
+<!-- ============================================================ -->
+<section class="slide muted-bg" id="s04">
+  <div class="slide-inner">
+    <p class="eyebrow">User Stories</p>
+    <h2>The MVP user stories — minimal, action-first.</h2>
+    <p class="lead muted">Each one is a single sentence with a clear acceptance criterion. If a story takes a paragraph to explain, it's actually two stories.</p>
+
+    <div class="jtbd-list" style="margin-top:24px;">
+      <div class="story-item">
+        <span class="role-tag">DA aspirant</span>
+        As a final-year DA aspirant, I want to see what I'll practise on Riva <strong>before signing up</strong>, so I can decide in 30 seconds.
+      </div>
+      <div class="story-item">
+        <span class="role-tag">DA aspirant</span>
+        As a DA aspirant, I want a 2-minute onboarding that asks my <strong>college, year, target roles, target companies</strong>, so my first mock is relevant.
+      </div>
+      <div class="story-item">
+        <span class="role-tag">DS aspirant</span>
+        As a DS aspirant, I want to know what I'll learn — <strong>ML fundamentals, stats, business cases, GenAI literacy</strong> — before I pay.
+      </div>
+      <div class="story-item">
+        <span class="role-tag">New user</span>
+        As a new user, I want to pick my <strong>role + target company + round in &lt; 30 seconds</strong>, so I can start a mock today.
+      </div>
+      <div class="story-item">
+        <span class="role-tag">Paid user</span>
+        As a Pass holder, I want to <strong>practise a full TCS Digital DA technical round by voice</strong>, so I'm interview-ready.
+      </div>
+      <div class="story-item">
+        <span class="role-tag">Paid user</span>
+        As a Pass holder, I want a <strong>per-answer scorecard with rubric scores</strong> emailed in 60 seconds, so I know what to fix.
+      </div>
+      <div class="story-item">
+        <span class="role-tag">Returning user</span>
+        As a returning user, I want to see my <strong>readiness % per role × company</strong>, so I know what to practise next.
+      </div>
+      <div class="story-item">
+        <span class="role-tag">Free user</span>
+        As a free-tier user, I want to know <strong>how many of my 3 weekly mocks are left</strong>, so I can decide whether to upgrade now.
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>User Stories</span><span class="right">04 / 11</span></div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 05 — USP & Positioning                                       -->
+<!-- ============================================================ -->
+<section class="slide dark" id="s05">
+  <div class="slide-inner">
+    <p class="eyebrow">USP &amp; Positioning</p>
+    <h2>The single empty quadrant we own.</h2>
+    <p class="lead">India-specific · Voice-first · Everything-but-DSA · ₹/mo pricing. <span style="color:var(--primary);">If a competitor enters this exact box, we lose. Until then, we win.</span></p>
+
+    <div class="usp-grid">
+      <div class="usp-card">
+        <div class="num">01</div>
+        <div class="text">Voice-only mock interviews — the verbal articulation 70% of candidates fail at.</div>
+      </div>
+      <div class="usp-card">
+        <div class="num">02</div>
+        <div class="text">Question bank tagged to 20+ real Indian campus recruiters (TCS, Infosys, Flipkart, Razorpay, Deloitte…).</div>
+      </div>
+      <div class="usp-card">
+        <div class="num">03</div>
+        <div class="text">Per-answer rubric scoring written from real 2024–2026 candidate interview reports.</div>
+      </div>
+      <div class="usp-card">
+        <div class="num">04</div>
+        <div class="text">₹1,499 for the entire placement season (Aug–Mar). One-time. No subscription.</div>
+      </div>
+    </div>
+
+    <div class="anti">
+      <h4>Anti-positioning — things we explicitly are NOT</h4>
+      <ul>
+        <li>LeetCode for DSA (we pair with it, we don't replace it)</li>
+        <li>Final Round AI / OphyAI for US/EU interviews</li>
+        <li>A "stealth copilot" during real interviews — ethical line</li>
+        <li>A Byju's-style 18-month transformation programme</li>
+        <li>Yet another aptitude / OA test platform (PrepInsta owns it)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>USP &amp; Positioning</span><span class="right">05 / 11</span></div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 06 — Colour palette                                          -->
+<!-- ============================================================ -->
+<section class="slide" id="s06">
+  <div class="slide-inner">
+    <p class="eyebrow">Design System · Colour</p>
+    <h2>One bold primary, one urgency accent, a near-mono neutral scale.</h2>
+    <p class="lead muted">Marketing surface is black with green accent. In-product surface flips to white for sunlight-readable long sessions. Colour is a <strong>signal</strong>, not decoration.</p>
+
+    <h3 style="margin-top:32px">Brand &amp; signal</h3>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="swatch-chip" style="background:#000000;"></div><div class="swatch-meta"><div class="name">bg</div><div class="hex">#000000</div><div class="role">Marketing surface</div></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#ffffff;border-bottom:1px solid var(--outline);"></div><div class="swatch-meta"><div class="name">bg-app</div><div class="hex">#FFFFFF</div><div class="role">In-product surface</div></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#22c55e;"></div><div class="swatch-meta"><div class="name">primary</div><div class="hex">#22C55E</div><div class="role">CTAs, brand accent</div></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#15803d;"></div><div class="swatch-meta"><div class="name">primary-press</div><div class="hex">#15803D</div><div class="role">Green text on white (7:1)</div></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#eab308;"></div><div class="swatch-meta"><div class="name">accent</div><div class="hex">#EAB308</div><div class="role">Pass CTA / urgency only</div></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#dcfce7;"></div><div class="swatch-meta"><div class="name">primary-soft</div><div class="hex">#DCFCE7</div><div class="role">Success chips, banners</div></div></div>
+    </div>
+
+    <h3 style="margin-top:32px">Neutral &amp; status</h3>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="swatch-chip" style="background:#111827;"></div><div class="swatch-meta"><div class="name">on-surface</div><div class="hex">#111827</div><div class="role">Primary text</div></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#6b7280;"></div><div class="swatch-meta"><div class="name">on-surface-muted</div><div class="hex">#6B7280</div><div class="role">Secondary / metadata</div></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#f9fafb;border:1px solid var(--outline);"></div><div class="swatch-meta"><div class="name">surface-muted</div><div class="hex">#F9FAFB</div><div class="role">Alt rows / cards</div></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#e5e7eb;"></div><div class="swatch-meta"><div class="name">outline</div><div class="hex">#E5E7EB</div><div class="role">1px borders</div></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#dc2626;"></div><div class="swatch-meta"><div class="name">error</div><div class="hex">#DC2626</div><div class="role">Scorecard fails only</div></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#16a34a;"></div><div class="swatch-meta"><div class="name">success</div><div class="hex">#16A34A</div><div class="role">Scorecard wins only</div></div></div>
+    </div>
+  </div>
+  <div class="footer"><span>Design · Colour</span><span class="right">06 / 11</span></div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 07 — Typography                                              -->
+<!-- ============================================================ -->
+<section class="slide muted-bg" id="s07">
+  <div class="slide-inner">
+    <p class="eyebrow">Design System · Typography</p>
+    <h2>Poppins, top to bottom. Hierarchy through weight, not typeface.</h2>
+    <p class="lead muted">Wider apertures than Inter — friendlier register for a 20-year-old audience, and renders crisp on Indian-market Android devices.</p>
+
+    <div style="margin-top:32px;">
+      <div class="type-row"><div class="label">Display</div><div class="demo-display">Practice the rounds LeetCode can't help with.</div><div class="spec">48px · 800 · -0.025em · 1.05</div></div>
+      <div class="type-row"><div class="label">Headline-LG</div><div class="demo-headline-lg">A real interview, in your headphones, in 15 minutes.</div><div class="spec">32px · 700 · -0.02em · 1.15</div></div>
+      <div class="type-row"><div class="label">Headline-MD</div><div class="demo-headline-md">Pick role + company + round</div><div class="spec">24px · 700 · -0.015em · 1.2</div></div>
+      <div class="type-row"><div class="label">Body-LG</div><div class="demo-body-lg">Voice-based AI mocks for Data Analyst, Data Scientist and SDE rounds at TCS, Infosys, Flipkart, Razorpay and 20+ Indian campus recruiters.</div><div class="spec">18px · 400 · 1.6</div></div>
+      <div class="type-row"><div class="label">Body-MD</div><div class="demo-body-md">Real interview questions. Per-answer scoring. Pair with LeetCode for DSA — we cover everything else.</div><div class="spec">16px · 400 · 1.6</div></div>
+      <div class="type-row"><div class="label">Label-SM</div><div class="demo-label">AI MOCK INTERVIEWS · INDIAN CAMPUS PLACEMENTS</div><div class="spec">12px · 600 · 0.08em uppercase</div></div>
+    </div>
+  </div>
+  <div class="footer"><span>Design · Typography</span><span class="right">07 / 11</span></div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 08 — Spacing & Layout                                        -->
+<!-- ============================================================ -->
+<section class="slide" id="s08">
+  <div class="slide-inner">
+    <p class="eyebrow">Design System · Spacing</p>
+    <h2>Strict 4px grid. Mobile-first. ≥ 44px tap targets.</h2>
+    <p class="lead muted">80% of Aarav's traffic is on a phone during exam-week stress. Design narrow first; tap targets must be reachable with one thumb.</p>
+
+    <h3 style="margin-top:32px;">Spacing scale</h3>
+    <div style="max-width:640px; margin-top:16px;">
+      <div class="space-bar" style="width:4px;">xs · 4px</div>
+      <div class="space-bar" style="width:8px;">sm · 8px</div>
+      <div class="space-bar" style="width:16px;">md · 16px</div>
+      <div class="space-bar" style="width:24px;">lg · 24px</div>
+      <div class="space-bar" style="width:32px;">xl · 32px</div>
+      <div class="space-bar" style="width:48px;">2xl · 48px</div>
+      <div class="space-bar" style="width:64px;">3xl · 64px</div>
+    </div>
+
+    <h3 style="margin-top:32px;">Layout rules</h3>
+    <ul class="clean">
+      <li><span class="check">✓</span><span><strong>Container:</strong> max-w-6xl (1152px), centered. Gutters <code>px-6 md:px-12 lg:px-16</code>.</span></li>
+      <li><span class="check">✓</span><span><strong>Section vertical rhythm:</strong> <code>py-16 md:py-24</code> (64 → 96px).</span></li>
+      <li><span class="check">✓</span><span><strong>Card padding:</strong> <code>lg</code> (24px). Internal element spacing: <code>md</code> (16px).</span></li>
+      <li><span class="check">✓</span><span><strong>Touch targets:</strong> ≥ 44×44px (Apple HIG). The recorder button is the loadbearing case.</span></li>
+      <li><span class="check">✓</span><span><strong>Mobile-first:</strong> design narrowest viewport first; expand to desktop second. Never reverse the order.</span></li>
+    </ul>
+  </div>
+  <div class="footer"><span>Design · Spacing</span><span class="right">08 / 11</span></div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 09 — Components                                              -->
+<!-- ============================================================ -->
+<section class="slide muted-bg" id="s09">
+  <div class="slide-inner">
+    <p class="eyebrow">Design System · Components</p>
+    <h2>Flat surfaces. 1px borders. No drop shadows by default.</h2>
+    <p class="lead muted">Hierarchy through tonal layering and weight contrast, not shadow depth. Shapes are friendly-geometric — softer than a B2B operator console, sharper than a kids app.</p>
+
+    <div class="comp-grid">
+      <div class="comp-card">
+        <div class="demo-area"><button class="btn-primary">Start 3 free mocks →</button></div>
+        <h4>Primary button</h4>
+        <p class="comp-spec">Green background, near-black text. <strong>One per screen</strong>. Lead with a verb.</p>
+      </div>
+      <div class="comp-card">
+        <div class="demo-area"><button class="btn-secondary">Compare plans</button></div>
+        <h4>Secondary button</h4>
+        <p class="comp-spec">Transparent with <code>border-outline-strong</code>. For "view more / compare" intents.</p>
+      </div>
+      <div class="comp-card">
+        <div class="demo-area"><button class="btn-urgency">₹1,499 Pass · Save 80%</button></div>
+        <h4>Urgency / Pass CTA</h4>
+        <p class="comp-spec">Yellow. <strong>Only</strong> on the Placement Season Pass and time-bound urgency banners.</p>
+      </div>
+      <div class="comp-card">
+        <div class="demo-area">
+          <span class="chip">TCS DIGITAL</span>
+          <span class="chip">FLIPKART</span>
+          <span class="chip">RAZORPAY</span>
+        </div>
+        <h4>Company chips</h4>
+        <p class="comp-spec">Mono, all-caps, light bg, dark text. Used in question metadata and recruiter strips.</p>
+      </div>
+      <div class="comp-card">
+        <div class="demo-area"><button class="recorder-btn" aria-label="Record"></button></div>
+        <h4>Recorder button</h4>
+        <p class="comp-spec">Circle, ≥ 72×72px, green idle → red recording. The loadbearing mobile control.</p>
+      </div>
+      <div class="comp-card">
+        <div class="demo-area" style="padding:16px;">
+          <div style="background:white; border:1px solid var(--outline); border-radius:12px; padding:16px; width:100%;">
+            <p style="font-size:11px; color:var(--primary-press); font-weight:600; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;">SQL · Easy · TCS DIGITAL</p>
+            <p style="font-size:14px; line-height:1.4; color:var(--on-surface);">Walk me through how you'd find the second highest salary per department…</p>
+          </div>
+        </div>
+        <h4>Question card</h4>
+        <p class="comp-spec">Eyebrow with role+difficulty+company chips, question text below. <code>rounded-md</code>, 1px border.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Design · Components</span><span class="right">09 / 11</span></div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 10 — Voice & Tone                                            -->
+<!-- ============================================================ -->
+<section class="slide" id="s10">
+  <div class="slide-inner">
+    <p class="eyebrow">Copy · Voice &amp; Tone</p>
+    <h2>Talk like a competent friend who's been through placements.</h2>
+    <p class="lead muted">Not an L&amp;D portal, not a Byju's-era ed-tech ad, not a corporate course platform. Every word either earns Aarav's trust or burns it.</p>
+
+    <h3 style="margin-top:32px;">Specific over generic — the bar</h3>
+    <div class="tone-grid">
+      <div class="tone-header">❌ Generic / banned</div>
+      <div class="tone-header">✅ State-specific</div>
+      <div>Done</div>
+      <div>Scoring your answers — about 30 seconds</div>
+      <div>Something went wrong</div>
+      <div>We couldn't reach the AI interviewer — your last answer was saved, retry?</div>
+      <div>Free trial</div>
+      <div>3 free mocks per week. 2 left this week.</div>
+      <div>Subscribe</div>
+      <div>Unlock unlimited mocks until March — ₹1,499</div>
+      <div>Practice now</div>
+      <div>Start a free mock — TCS Digital DA, 15 min</div>
+      <div>Account</div>
+      <div>Your readiness scores</div>
+      <div>Welcome</div>
+      <div>Pick the role you're prepping for</div>
+    </div>
+
+    <div class="banned-row">
+      <strong>Banned words / phrases (never ship these to Aarav)</strong>
+      <div class="words">
+        <span>transformation</span>
+        <span>journey</span>
+        <span>ecosystem</span>
+        <span>ed-tech revolution</span>
+        <span>level up</span>
+        <span>unlock your potential</span>
+        <span>10x your career</span>
+        <span>guaranteed placement</span>
+        <span>game-changing</span>
+        <span>students like you</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Copy · Voice &amp; Tone</span><span class="right">10 / 11</span></div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 11 — UI Copywriting Prompt                                   -->
+<!-- ============================================================ -->
+<section class="slide dark" id="s11">
+  <div class="slide-inner">
+    <p class="eyebrow">Copy · The Prompt</p>
+    <h2>Drop this into Claude / GPT to generate any Riva UI copy.</h2>
+    <p class="lead">Short, visualizable, falsifiable, USP-aligned, ICP-aligned. Swap the variables in green. Always run the checklist below before shipping.</p>
+
+    <div class="prompt-block" id="promptText">You are writing UI copy for <span class="var">Riva Prep</span>, a voice-based AI mock interviewer for <span class="var">Tier 2 Indian CS/IT final-year students</span> preparing for campus placements at TCS Digital, Infosys, Flipkart, Razorpay, Deloitte and 20+ similar recruiters.
+
+<span class="comment"># Audience reality</span>
+Reader: 21-year-old final-year B.Tech student, on their phone, 4 months from placement season, anxious, has already tried ChatGPT and PrepInsta. Deciding in 30 seconds whether to trust Riva.
+
+<span class="comment"># What I want copy for</span>
+Surface: <span class="var">[paste component / state name — e.g. "Empty state when free user has used all 3 weekly mocks"]</span>
+Goal: <span class="var">[paste single outcome — e.g. "convert to Pass purchase"]</span>
+Max length: <span class="var">[paste — e.g. "headline ≤ 10 words, body ≤ 20 words, CTA ≤ 4 words"]</span>
+
+<span class="comment"># Hard rules (non-negotiable)</span>
+1. Lead CTAs with a verb. ("Start", "Pick", "Practise", "See", "Unlock")
+2. Name the recruiter, role, or round whenever the surface allows. "TCS Digital DA" beats "your interview".
+3. Use ₹ for prices, Indian company names spelled the Indian way (Razorpay not RazorPay, TCS NQT not "TCS test").
+4. State-specific over generic. "Scoring your answers — 30s" not "Loading".
+5. Peer-to-peer tone — write like a 22-year-old who passed last year's placements. Never condescending.
+6. No emojis in headlines or buttons. Max one exclamation mark per page, hero only.
+7. No banned words: <span class="var">transformation, journey, ecosystem, revolution, level up, unlock your potential, 10x, guaranteed, game-changing, "students like you"</span>.
+8. Honest about scope. We cover everything-but-DSA. Say "Pair with LeetCode for DSA" if relevant.
+9. Mobile-first phrasing: short lines, no clever sub-clauses, scannable.
+
+<span class="comment"># Format</span>
+Return 3 options for each piece, ranked by your confidence. Under each, write one line: which hard rule it leans on, and one falsifiable test the team can run to check it works.</div>
+    <button class="copy-btn" onclick="copyPrompt()">Copy prompt to clipboard</button>
+
+    <div class="checklist">
+      <h4>Falsifiable checklist — before shipping any line of UI copy</h4>
+      <ul>
+        <li>Headline ≤ 12 words. Body ≤ 20 words. CTA ≤ 4 words.</li>
+        <li>Names a recruiter, role, round, or rupee number — at least one of the four.</li>
+        <li>If a CTA: starts with a verb in the imperative.</li>
+        <li>If a status / state: describes the <em>actual</em> current state, not a euphemism.</li>
+        <li>Zero banned words present (grep the list).</li>
+        <li>Zero emojis in the headline or CTA. ≤ 1 exclamation mark on the page.</li>
+        <li>Reads correctly on a 360px-wide phone screen (no orphan words, no horizontal scroll).</li>
+        <li>A 21-year-old reading it would not roll their eyes — peer test with the marketing intern.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>Copy · The Prompt</span><span class="right">11 / 11</span></div>
+</section>
+
+<script>
+  // Build the dot-nav table of contents
+  const slides = document.querySelectorAll('.slide');
+  const toc = document.getElementById('toc');
+  slides.forEach((s) => {
+    const a = document.createElement('a');
+    a.href = '#' + s.id;
+    a.setAttribute('aria-label', 'Go to slide ' + s.id);
+    toc.appendChild(a);
+  });
+
+  // Highlight active dot on scroll
+  const dots = toc.querySelectorAll('a');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        dots.forEach((d) => d.classList.toggle('active', d.getAttribute('href') === '#' + id));
+      }
+    });
+  }, { threshold: 0.5 });
+  slides.forEach((s) => observer.observe(s));
+
+  // Keyboard nav (↑/↓/PgUp/PgDn/Home/End)
+  document.addEventListener('keydown', (e) => {
+    const activeDot = toc.querySelector('a.active');
+    const idx = Array.from(dots).indexOf(activeDot);
+    if (idx < 0) return;
+    let next = idx;
+    switch (e.key) {
+      case 'ArrowDown':
+      case 'PageDown':
+      case ' ':
+        next = Math.min(slides.length - 1, idx + 1);
+        e.preventDefault();
+        break;
+      case 'ArrowUp':
+      case 'PageUp':
+        next = Math.max(0, idx - 1);
+        e.preventDefault();
+        break;
+      case 'Home':
+        next = 0;
+        e.preventDefault();
+        break;
+      case 'End':
+        next = slides.length - 1;
+        e.preventDefault();
+        break;
+      default:
+        return;
+    }
+    if (next !== idx) slides[next].scrollIntoView({ behavior: 'smooth' });
+  });
+
+  function copyPrompt() {
+    const text = document.getElementById('promptText').innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = event.target;
+      const original = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = original; }, 2000);
+    });
+  }
+</script>
+</body>
+</html>
