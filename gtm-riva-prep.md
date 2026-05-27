@@ -445,3 +445,9 @@ If 4 and 5 are broken, you have a tracking issue, not a marketing issue. Fix tra
 - Conversion rates per funnel stage = industry estimates, NOT measured Riva data. Day 14 PostHog data should replace these projections.
 - "Tier 1 channels work for Tier 2 ICP" = inference from comparable Indian edtech case studies (PrepInsta, Naukri Learning, InterviewBit growth playbooks). Specific Riva numbers unknown until tested.
 - Traction book channel ranking = applied judgment, not Riva-specific empirical data. Re-rank after 90 days of running experiments.
+
+
+
+## Other ideas
+1. Whatsapp blasts - list of phone numbers of working and college users - Cyano
+2. 
